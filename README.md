@@ -40,7 +40,7 @@ Email, LinkedIn and GitHub links are filled in on every page.
 The `luxe/` folder now only holds forwarding pages for the old `/luxe/...` addresses. Delete it once nobody uses those links.
 
 ## Home page sections
-Hero, stats, organisation logos, **What I can help you with** (6 services), **Selected work** (4 featured projects: one large lead project and three cards), About, Skills, and a closing contact box.
+Hero, stats, organisation logos, **Selected work** (4 featured projects: one large lead project and three cards), **What I can help you with** (6 services), About, Skills (one short row per area), and a closing contact box.
 - **Services:** edit the text inside each `<li class="card service">` in `index.html`. "Delivered for" names real projects; keep it factual.
 - **Selected work:** the same four projects are featured at the top of `projects.html`. Keep the two in step if you change them.
 - **Testimonials:** a ready-made section is in `index.html`, hidden inside a comment. Add genuine quotes (with permission), then delete the `HIDE-START` and `HIDE-END` lines to show it.
@@ -107,7 +107,7 @@ Open `index.html` in a browser, or run `python3 -m http.server` in this folder a
 - Logo: `assets/logo.svg` is a vector version of your logo, used in the top bar. It is pasted inline in the header of every page (search for `class="logo"`), so its black parts turn light in dark mode while the red mark stays red. Resize it with `.brand .logo { height }` in `css/luxe.css`. If you have the original vector file (SVG/AI/PDF) from your designer, swap its paths in for the sharpest result.
 - Change your photo: replace `assets/emmanuel-abba.webp` and `assets/emmanuel-abba.png` (keep the names). A transparent-background cut-out looks best. Resize it with `.portrait { width }` in `css/luxe.css`.
 - Change the accent colour: `--accent` in section L1 (dark) and L12 (light) of `css/luxe.css`.
-- Add a job: copy one `<li data-tags="...">` block in `experience.html`. `data-tags` can include `lms`, `dev`, `design` (they drive the filter buttons).
+- Add a job: copy one `<li data-tags="...">` block in `experience.html`. Roles that ended before 2024 keep their bullets inside `<details class="job-more">`, which visitors open with "What I did"; printing shows them all. `data-tags` can include `lms`, `dev`, `design` (they drive the filter buttons).
 - Add a project: copy one `<article class="card project">` block in `projects.html`.
 - The nav and footer are repeated on each page — if you change one, change it on every page (including the posts in `blog/`).
 # emmanuel-abba-dot-dev
