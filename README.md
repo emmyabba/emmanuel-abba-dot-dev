@@ -27,8 +27,6 @@ Email, LinkedIn and GitHub links are filled in on every page.
 
 **CV:** the site has no CV download (removed 7 Nov 2026 at your request): no hero button, no Contact card, no footer link.
 
-**Check one date:** the TransNumerik / Ceditech role is listed in the CV as `12/2025 – 02/2025` (end before start). It is copied as written in `experience.html` — correct it there.
-
 **Project links:** the placeholder "View project" links were removed (they showed up as broken pages in Google). Where you have a live link, each project card and blog post has a comment showing the line to add, e.g. `<a class="project-link" href="https://...">View project</a>`.
 
 ## Design: Luxe, with light and dark mode (main design since 7 Nov 2026)
@@ -42,9 +40,9 @@ Email, LinkedIn and GitHub links are filled in on every page.
 The `luxe/` folder now only holds forwarding pages for the old `/luxe/...` addresses. Delete it once nobody uses those links.
 
 ## Home page sections
-Hero, stats, organisation logos, **What I can help you with** (4 services), **Selected work** (3 featured projects), About, Skills, and a closing contact box.
+Hero, stats, organisation logos, **What I can help you with** (6 services), **Selected work** (4 featured projects: one large lead project and three cards), About, Skills, and a closing contact box.
 - **Services:** edit the text inside each `<li class="card service">` in `index.html`. "Delivered for" names real projects; keep it factual.
-- **Selected work:** the same three projects are featured at the top of `projects.html`. Keep the two in step if you change them.
+- **Selected work:** the same four projects are featured at the top of `projects.html`. Keep the two in step if you change them.
 - **Testimonials:** a ready-made section is in `index.html`, hidden inside a comment. Add genuine quotes (with permission), then delete the `HIDE-START` and `HIDE-END` lines to show it.
 
 ## Project images
