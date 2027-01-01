@@ -7,6 +7,7 @@
    4. Experience filters (experience page only)
    5. Footer year
    6. Pause button for the organisation logo carousels (home page)
+   7. Open folded roles when printing (experience page)
    ===================================================================== */
 (function () {
   "use strict";
@@ -152,6 +153,21 @@
       mqBtn.setAttribute("aria-pressed", String(paused));
       marquee.classList.toggle("is-paused", paused);
       if (mqText) mqText.textContent = paused ? "Play logos" : "Pause logos";
+    });
+  }
+
+  /* ---------- 7. Print the full experience ----------
+     Older roles are folded on screen; printing opens them, then folds them back. */
+  var folded = document.querySelectorAll(".job-more");
+  if (folded.length) {
+    var reopened = [];
+    window.addEventListener("beforeprint", function () {
+      reopened = Array.prototype.filter.call(folded, function (d) { return !d.open; });
+      reopened.forEach(function (d) { d.open = true; });
+    });
+    window.addEventListener("afterprint", function () {
+      reopened.forEach(function (d) { d.open = false; });
+      reopened = [];
     });
   }
 })();

@@ -1144,3 +1144,72 @@ code, kbd, samp, pre, .placeholder { font-variant-numeric: slashed-zero; }
 :root .service-grid { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 1000px) { :root .service-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px)  { :root .service-grid { grid-template-columns: 1fr; } }
+
+/* ---------- L18. Readability pass (1 Jan 2027) ---------- */
+/* 1. Full-height numerals: the font's default old-style figures made "11" look like "II". */
+:root h1, :root h2, :root .hero-claim, :root .stat strong, :root .result, :root .post-title { font-variant-numeric: lining-nums; }
+
+/* 2. Small text is larger, with less letter-spacing so labels keep their width. */
+:root .btn, :root .hero .btn { font-size: .875rem; letter-spacing: .07em; }
+:root .nav-links a { font-size: .9rem; letter-spacing: .04em; }
+:root .tags li { font-size: .9rem; }
+:root .service .service-proof, :root .service-proof span { font-size: .92rem; }
+:root .marquee-toggle { font-size: .875rem; letter-spacing: .05em; }
+@media (max-width: 1000px) and (min-width: 821px) {
+  .nav { gap: 10px; }
+  .nav-links { gap: 0; }
+  :root .nav-links a { padding-inline: 9px; letter-spacing: .01em; }
+}
+@media (max-width: 820px) { :root.js .nav-links a { font-size: 1rem; } }
+@media (max-width: 760px) { :root .hero .btn { font-size: .875rem; letter-spacing: .05em; } }
+@media (max-width: 420px) {
+  :root .lang-table thead th { font-size: .76rem; letter-spacing: 0; }
+  :root .lang-table th, :root .lang-table td { padding-inline: 2px; }
+  .card:has(> .lang-table) { padding-inline: 18px; overflow-x: auto; }
+}
+@media (max-width: 600px) { .edu-item { grid-template-columns: minmax(0, 1fr); } }
+
+/* 3. Very large text (browser text size at 200%) wraps instead of running off small screens. */
+body { overflow-wrap: break-word; }
+.project-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+@media (max-width: 760px) {
+  .hero-grid, .about-grid { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .portrait { max-width: 70vw; }
+  :root .hero .btn-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr)); }   /* side by side, stacked when text is large */
+  :root .btn { white-space: normal; max-width: 100%; }
+  .feature-grid, .project-featured, .post-card.has-cover { grid-template-columns: minmax(0, 1fr); }
+  .post-list, .edu-list { grid-template-columns: minmax(0, 1fr); }
+  .job-dates { white-space: normal; }
+  .filters button { white-space: normal; max-width: 100%; }
+  :root .hero h1 { font-size: min(clamp(2.1rem, 4vw, 3.3rem), 12vw); }
+  :root .hero .hero-claim { font-size: min(calc(clamp(2.1rem, 4vw, 3.3rem) - 3pt), 10.5vw); }
+  :root h2 { font-size: min(clamp(2rem, 4.2vw, 3rem), 11vw); }
+}
+
+/* ---------- L19. Skills as a short list (1 Jan 2027) ----------
+   Each row is an area and the tools used in it. */
+.skills-list { margin: 36px 0 0; display: grid; gap: 22px; }
+.skills-list div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 4px 48px; }
+.skills-list dt { color: var(--text); }
+.skills-list dd { margin: 0; color: var(--text-2); max-width: 62ch; }
+@media (max-width: 760px) { .skills-list div { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- L20. Experience: older roles fold (1 Jan 2027) ----------
+   Roles that ended before 2024 show title, client and project; the details open on click. */
+.job-more summary {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  color: var(--accent); font-weight: 600; cursor: pointer; list-style: none;
+}
+.job-more summary::-webkit-details-marker { display: none; }
+.job-more summary::after {
+  content: ""; width: 8px; height: 8px; margin-top: -4px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg);
+}
+.job-more[open] summary::after { transform: rotate(225deg); margin-top: 4px; }
+.job-more summary:hover { color: var(--accent-strong); }
+.job-more ul { margin: 6px 0 14px; }
+.timeline > li:has(.job-more) { margin-bottom: 12px; }
+.timeline > li:has(.job-more) .card { padding-block: 18px 6px; }
+.timeline > li:has(.job-more)::before { top: 22px; }
+.timeline > li:has(.job-more) .job-project { margin: 4px 0 0; }
